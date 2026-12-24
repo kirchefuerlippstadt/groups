@@ -180,10 +180,11 @@ details[open] .bogen:nth-of-type(2){animation-delay:.4s}details[open] .bogen:nth
 <style>
 main.wrap{padding-top:12px;padding-bottom:50px}
 [hidden]{display:none!important}
-.stand{position:relative;margin:0 0 16px;padding-left:20px;color:var(--on-bg);font-size:15px;line-height:1.45;text-wrap:pretty}
-.stand b{font-weight:600}
-.stand::before{content:"";position:absolute;left:2px;top:.4em;width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
-.stand.an::before{background:currentColor}
+.stand{width:fit-content;max-width:100%;margin:0 auto 18px;padding:12px 20px;text-align:center;text-wrap:balance;font-size:15px;line-height:1.45;color:var(--muted)}
+.stand b{color:var(--ink);font-weight:600}
+.stand b::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;border:2px solid var(--br)}
+.stand.an b::before{background:var(--br)}
+@media(max-width:639px){.stand b{display:block}}
 .count{color:var(--on-bg);font-size:14px;margin:0}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
@@ -240,7 +241,7 @@ dd{margin:0;font-weight:500}
 .note{font-size:13px;color:var(--on-bg);text-align:center;margin-top:26px}
 </style>
 <main class="wrap">
-  <p class="stand" id="stand"></p>
+  <p class="glass stand" id="stand"></p>
   <div class="grid" id="list"></div>
   <div class="neu"><p>Du möchtest eine eigene Kleingruppe starten? Stell eine Anfrage, wir melden uns persönlich bei dir.</p><a id="start" class="nbtn" href="https://chat.whatsapp.com/GrIOkZVBOzhK6xw5uqzL3U?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Neue Gruppe starten</a></div>
   <dialog id="dlg" class="glass" tabindex="-1" aria-labelledby="dn">
