@@ -83,12 +83,12 @@ h1{font-size:clamp(34px,6vw,50px)}
       <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Aufnahme in die Gruppe</li>
     </ol></details>
       <details><summary>So funktionieren die Trimester</summary><div class="tri">
-    <svg class="ring" viewBox="0 0 260 260" role="img" aria-label="Jahreskreis mit drei Trimestern: Februar bis April, Juni bis August, Oktober bis Mitte Dezember">
+    <svg class="ring" viewBox="0 0 260 260" role="img" aria-label="Jahreskreis mit drei Trimestern: Februar bis April, Juni bis August, Ende September bis Mitte Dezember">
       <circle class="spur" cx="130" cy="130" r="84"/>
-      <path class="bogen" pathLength="1" d="M172.0 57.3A84 84 0 0 1 202.7 172.0"/><path class="bogen" pathLength="1" d="M172.0 202.7A84 84 0 0 1 57.3 172.0"/><path class="bogen" pathLength="1" d="M46.0 130.0A84 84 0 0 1 108.3 48.9"/>
+      <path class="bogen" pathLength="1" d="M172.0 57.3A84 84 0 0 1 202.7 172.0"/><path class="bogen" pathLength="1" d="M172.0 202.7A84 84 0 0 1 57.3 172.0"/><path class="bogen" pathLength="1" d="M46.7 141.0A84 84 0 0 1 108.3 48.9"/>
       <path class="teiler" d="M130.0 61.0L130.0 31.0M164.5 70.2L179.5 44.3M189.8 95.5L215.7 80.5M199.0 130.0L229.0 130.0M189.8 164.5L215.7 179.5M164.5 189.8L179.5 215.7M130.0 199.0L130.0 229.0M95.5 189.8L80.5 215.7M70.2 164.5L44.3 179.5M61.0 130.0L31.0 130.0M70.2 95.5L44.3 80.5M95.5 70.2L80.5 44.3"/>
       <circle class="punkt" cx="211.1" cy="108.3" r="12"/><text class="nr" x="211.1" y="108.3">1</text><circle class="punkt" cx="108.3" cy="211.1" r="12"/><text class="nr" x="108.3" y="211.1">2</text><circle class="punkt" cx="70.6" cy="70.6" r="12"/><text class="nr" x="70.6" y="70.6">3</text>
-      <text x="159.8" y="18.9">Jan</text><text class="an" x="211.3" y="48.7">Feb</text><text class="an" x="241.1" y="100.2">Mär</text><text class="an" x="241.1" y="159.8">Apr</text><text x="211.3" y="211.3">Mai</text><text class="an" x="159.8" y="241.1">Jun</text><text class="an" x="100.2" y="241.1">Jul</text><text class="an" x="48.7" y="211.3">Aug</text><text x="18.9" y="159.8">Sep</text><text class="an" x="18.9" y="100.2">Okt</text><text class="an" x="48.7" y="48.7">Nov</text><text class="an" x="100.2" y="18.9">Dez</text>
+      <text x="159.8" y="18.9">Jan</text><text class="an" x="211.3" y="48.7">Feb</text><text class="an" x="241.1" y="100.2">Mär</text><text class="an" x="241.1" y="159.8">Apr</text><text x="211.3" y="211.3">Mai</text><text class="an" x="159.8" y="241.1">Jun</text><text class="an" x="100.2" y="241.1">Jul</text><text class="an" x="48.7" y="211.3">Aug</text><text class="an" x="18.9" y="159.8">Sep</text><text class="an" x="18.9" y="100.2">Okt</text><text class="an" x="48.7" y="48.7">Nov</text><text class="an" x="100.2" y="18.9">Dez</text>
       <text class="mal" x="130" y="118">3×</text><text class="jahr" x="130" y="150">im Jahr</text>
     </svg>
     <div>
@@ -96,9 +96,9 @@ h1{font-size:clamp(34px,6vw,50px)}
       <ol>
         <li><b>1. Trimester</b><span>Februar bis April</span></li>
         <li><b>2. Trimester</b><span>Juni bis August</span></li>
-        <li><b>3. Trimester</b><span>Oktober bis Mitte Dezember</span></li>
+        <li><b>3. Trimester</b><span>Ende September bis Mitte Dezember</span></li>
       </ol>
-      <p>Dazwischen bereiten wir das nächste vor.</p>
+      <p>In den Pausen zwischen den Trimestern bereiten wir neue Gruppen vor.</p>
       <p class="jetzt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg><span>In offene Gruppen kannst du jederzeit einsteigen, auch mitten im Trimester.</span></p>
     </div>
   </div></details>
@@ -140,6 +140,7 @@ details[open] .bogen:nth-of-type(2){animation-delay:.4s}details[open] .bogen:nth
 .tri ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;font-size:15px}
 .tri li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 10px}
 .tri li b{font-weight:600}.tri li span{color:var(--muted)}
+@media(min-width:640px) and (max-width:960px){.tri{column-gap:22px}.head .tri p,.tri ol{font-size:14px}.tri ol{margin:8px 0;gap:4px}.head .tri .jetzt{margin-top:10px}}
 /* Handy: Einstiegshinweis steht vor der Grafik, damit man ihn ohne Scrollen sieht */
 @media(max-width:639px){.tri{padding-top:0;gap:8px}.tri>div{display:contents}.tri>div>*{justify-self:stretch}.head .tri .jetzt{order:-1;width:auto;margin:4px 0 6px}.ring{width:230px}.ring text{font-size:13px}.head .tri p,.tri ol{font-size:14px}.tri ol{margin:6px 0;gap:3px}.tri li{grid-template-columns:6.6em minmax(0,1fr)}}
 .steps .ar svg{width:clamp(30px,8vw,72px);height:auto;display:block;stroke:currentColor;fill:none;stroke-width:2}
@@ -287,12 +288,12 @@ const ALLE=[
  {n:"Kreativwerkstatt",tr:["2027-1"],s:"offen",t:"Sport & Hobby",z:"Alle",plz:"59602",wd:"Donnerstag",zt:"18:30",fr:"ungerade Wochen",l:["Leiterin 1"],p:4,m:8,
   d:"Malen, Basteln, Handlettering: Wir sind kreativ und kommen dabei über Gott und die Welt ins Gespräch."}
 ];
-// Zeiträume der Trimester: [Beginn, Ende] als Monat-Tag, gleich in jedem Jahr
-const ZEIT=[["02-01","04-30"],["06-01","08-31"],["10-01","12-15"]];
+// Zeiträume der Trimester, gleich in jedem Jahr: [Beginn, Ende] als Monat-Tag, Beginn als Text, Pausenmonat davor (1 bis 12)
+const ZEIT=[["02-01","04-30","im Februar",1],["06-01","08-31","im Juni",5],["09-27","12-15","Ende September",9]];
 const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 const HEUTE=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 // laufendes oder, in der Pause, nächstes Trimester
-const TRI=(()=>{const y=+HEUTE.slice(0,4);for(const j of [y,y+1])for(let i=0;i<3;i++){const [a,b]=ZEIT[i].map(d=>`${j}-${d}`);if(HEUTE<=b)return{key:`${j}-${i+1}`,nr:i+1,laeuft:HEUTE>=a,start:+a.slice(5,7)-1}}})();
+const TRI=(()=>{const y=+HEUTE.slice(0,4);for(const j of [y,y+1])for(let i=0;i<3;i++){const [a,b]=ZEIT[i].slice(0,2).map(d=>`${j}-${d}`);if(HEUTE<=b)return{key:`${j}-${i+1}`,nr:i+1,laeuft:HEUTE>=a,start:ZEIT[i][2],vor:ZEIT[i][3]}}})();
 const G=ALLE.filter(g=>g.tr.includes(TRI.key));
 // Einladungslink der WhatsApp-Gruppe pro Gruppe im Feld lk eintragen (z. B. lk:"https://chat.whatsapp.com/…").
 // Ohne lk führt "Beitreten" zur KFL-KLEINGRUPPEN-Community (Link hier eintragen).
@@ -316,9 +317,9 @@ const on=new Set();
 $("stat").innerHTML=ST.map(([k,l,c])=>`<button type="button" class="st" data-s="${k}" aria-pressed="false"><i style="background:${c}"></i>${l}</button>`).join("")+`<button type="button" id="reset">Filter zurücksetzen</button>`;
 const dauer=g=>{const n=g.tr.filter(t=>t>=TRI.key).map(t=>({j:t.slice(0,4),n:t.slice(5)}));return[...new Set(n.map(t=>t.j))].map(j=>names(n.filter(t=>t.j===j).map(t=>t.n+"."))+" Trimester "+j).join(", ")};
 function status(){
- const t=`${TRI.nr}. Trimester`,frei=G.some(g=>g.s==="offen"&&g.p<g.m),vor=(TRI.start+11)%12,da=+HEUTE.slice(5,7)-1===vor;
+ const t=`${TRI.nr}. Trimester`,frei=G.some(g=>g.s==="offen"&&g.p<g.m),da=+HEUTE.slice(5,7)===TRI.vor;
  $("stand").innerHTML=TRI.laeuft?`<b>Das ${t} läuft.</b> ${!G.length?"Die Gruppen dazu findest du hier in Kürze.":frei?"In offene Gruppen kannst du jederzeit einsteigen.":""}`
- :`<b>Gerade ist Pause.</b> ${G.length?`Das sind die Gruppen für das ${t}, Start im ${MON[TRI.start]}.${frei?" Du kannst dich jetzt schon anmelden.":""}`:`Das ${t} startet im ${MON[TRI.start]}. Die neuen Gruppen findest du hier ${da?"in Kürze":"ab "+MON[vor]}.`}`;
+ :`<b>Gerade ist Pause.</b> ${G.length?`Das sind die Gruppen für das ${t}, Start ${TRI.start}.${frei?" Du kannst dich jetzt schon anmelden.":""}`:`Das ${t} startet ${TRI.start}. Die neuen Gruppen findest du hier ${da?"in Kürze":"ab "+MON[TRI.vor-1]}.`}`;
  if(!G.length){document.querySelector(".sbar").hidden=true;$("list").hidden=true}
 }
 function card(g){
