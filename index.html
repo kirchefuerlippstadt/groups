@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kleingruppen – Kirche für Lippstadt</title>
-<meta name="claude:search" content="Übersichtsseite aller Kleingruppen einer Kirche mit Filtern nach Ort, Zielgruppe, Thema, Wochentag, Rhythmus und Status. Jede Gruppe erscheint als Karte mit Foto-Platzhaltern für ein bis drei Leiter, aufklappbarer Beschreibung, Status offen, voll oder geschlossen, Thema, Zielgruppe und Postleitzahl. Grüne Karten (hell: cremeweiß) auf braunem Hintergrund mit Wellenlinien, ähnlich einem Gruppenfinder oder Hauskreis-Verzeichnis; oben zeigen drei Schritte mit Icons, wie man in eine Gruppe kommt.">
+<meta name="claude:search" content="Schlichte Übersicht aller Kleingruppen einer Kirche: ein Raster aus Kacheln mit Symbol und Gruppenname. Ein Tipp auf eine Gruppe öffnet ein Fenster mit Beschreibung, Leitung, Thema, Treffpunkt, Zeiten und freien Plätzen. Suche und Filter sowie die Schritte in eine Gruppe sind eingeklappt. Dunkelgrüne oder cremeweiße Flächen auf braunem Hintergrund mit Wellenlinien, ähnlich einem Gruppenfinder oder Hauskreis-Verzeichnis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,7 +15,13 @@
 :root[data-theme=light]{color-scheme:light;--bg:#A27B5C;--on-bg:#1f1a16;--ink:#171717;--muted:#3f4f44;--line:rgba(63,79,68,.22);
 --glass:rgba(249,247,246,.82);--chip:rgba(63,79,68,.08);--waves:.32}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+/* kein grauer Blitz und keine Textmarkierung beim Antippen (iOS) */
+html{-webkit-tap-highlight-color:transparent}
+button,summary,.nbtn,.join,.ph,#lb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+/* Hell/Dunkel wächst als Kreis aus dem Knopf */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:1}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
 .glass{--ink:#f9f7f6;--muted:rgba(249,247,246,.72);--line:rgba(249,247,246,.16);--chip:rgba(249,247,246,.09);background:#2C3930;color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
@@ -34,9 +40,9 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 
 <style>
 #waves{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:var(--waves);pointer-events:none}
-#waves path{fill:none;stroke-width:2.2;animation:drift 18s ease-in-out infinite alternate}
-#waves path:nth-child(2){animation-duration:22s}#waves path:nth-child(3){animation-duration:26s}#waves path:nth-child(4){animation-duration:30s}
-@keyframes drift{to{transform:translateX(-60px)}}
+#waves path{fill:none;stroke-width:2.2;animation:drift 11s ease-in-out infinite alternate}
+#waves path:nth-child(2){animation-duration:13s;animation-direction:alternate-reverse}#waves path:nth-child(3){animation-duration:12s}#waves path:nth-child(4){animation-duration:14s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate(85px,-20px)}to{transform:translate(-85px,20px)}}
 </style>
 <svg id="waves" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <path stroke="#3F4F44" d="M-100 180 C150 90 350 280 600 180 S1050 90 1300 190"/>
@@ -46,59 +52,65 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 </svg>
 
 <style>
-header.wrap{padding-top:28px;padding-bottom:32px}
-.head{padding:28px 24px;display:grid;gap:10px;position:relative}
+header.wrap{padding-top:28px;padding-bottom:20px}
+.head{padding:28px 24px 12px;display:grid;gap:10px;position:relative}
 .kicker{font-size:14px;color:var(--br);font-weight:600;display:flex;align-items:center;gap:10px}
 .klogo{flex:none;width:23px;height:40px;display:block}
 h1{font-size:clamp(34px,6vw,50px)}
 .head p{margin:0;color:var(--muted);max-width:60ch}
 #theme{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);cursor:pointer;display:grid;place-items:center}
 #theme svg{width:20px;height:20px}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.stats span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
-.stats b{font-weight:600}
-.neu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
-.neu span{font-size:13px;color:var(--muted);flex:1 1 220px}
+.neu{display:grid;justify-items:center;gap:12px;text-align:center;margin-top:44px;color:var(--on-bg);font-size:15px;--br:#f9f7f6}
+:root[data-theme=light] .neu{--br:#1f1a16}
+.neu p{margin:0;max-width:44ch}
 .nbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--br);color:var(--br);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
 .nbtn::before{content:"+";font-size:20px;line-height:1}
-.nbtn:hover{background:var(--br);color:#f9f7f6}
+.nbtn:hover{background:var(--br);color:#2C3930}
+:root[data-theme=light] .nbtn:hover{color:#f9f7f6}
+.info{margin-top:8px}
+.info details{border-bottom:0}
 </style>
 <header class="wrap">
   <div class="glass head">
     <div class="kicker"><img class="klogo" src="data:image/png;base64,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" alt="KFL-Logo" width="23" height="40">Kirche für Lippstadt</div>
     <h1>Finde deine Kleingruppe</h1>
-    <p>Gemeinschaft passiert nicht nur sonntags. Such dir eine Gruppe in deiner Nähe, die zu dir und deinem Leben passt.</p>
-    <div class="stats" id="stats"></div>
-    <div class="neu"><a id="start" class="nbtn" href="https://chat.whatsapp.com/GrIOkZVBOzhK6xw5uqzL3U?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Neue Gruppe starten</a><span>Du möchtest eine eigene Kleingruppe starten? Stell eine Anfrage, wir melden uns persönlich bei dir.</span></div>
+    <p>Tippe auf eine Gruppe, um mehr zu erfahren.</p>
+    <div class="info">
+      <details><summary>So kommst du in eine Kleingruppe</summary><ol class="steps">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>WhatsApp-Anfrage stellen</li>
+      <li class="ar" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h55M51 6l6 6-6 6"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>Leitung meldet sich bei dir</li>
+      <li class="ar" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h55M51 6l6 6-6 6"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Aufnahme in die Gruppe</li>
+    </ol></details>
+    </div>
     <button id="theme" aria-label="Hell/Dunkel wechseln"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </div>
 </header>
 
 <style>
-.journey{padding:18px 16px;display:grid;gap:14px;margin-bottom:22px}
-.journey h2{font-size:24px;text-align:center}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:4px}
+.steps{list-style:none;margin:0;padding:8px 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.steps li{grid-row:1;padding:0 4px}.steps li:nth-child(1){grid-column:1}.steps li:nth-child(3){grid-column:2}.steps li:nth-child(5){grid-column:3}
+.steps li:nth-child(2){grid-column:1/3}.steps li:nth-child(4){grid-column:2/4}
 .steps li{display:grid;justify-items:center;gap:8px;text-align:center;font-size:14px;font-weight:600;line-height:1.3}
 .steps .ic{width:60px;height:60px;border-radius:50%;background:#3F4F44;display:grid;place-items:center}
 .steps .ic svg{width:30px;height:30px;stroke:#f9f7f6;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
-.steps .ar{padding-top:17px;color:var(--br)}
-.steps .ar svg{width:clamp(44px,9vw,72px);height:auto;stroke:currentColor;fill:none;stroke-width:2}
+.steps .ar{height:60px;align-content:center;color:var(--br)}
+@media(max-width:480px){.steps .ic{width:52px;height:52px}.steps .ic svg{width:26px;height:26px}.steps .ar{height:52px}}
+.steps .ar svg{width:clamp(30px,8vw,72px);height:auto;display:block;stroke:currentColor;fill:none;stroke-width:2}
 </style>
-<section class="wrap">
-  <div class="glass journey">
-    <h2>So kommst du in eine Kleingruppe</h2>
-    <ol class="steps">
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Anfrage stellen</li>
-      <li class="ar" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h55M51 6l6 6-6 6"/></svg></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>Leitung meldet sich</li>
-      <li class="ar" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h55M51 6l6 6-6 6"/></svg></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Du bist dabei</li>
-    </ol>
-  </div>
-</section>
 
 <style>
-.filters{position:sticky;top:10px;z-index:5;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.sbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+#sbtn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+#sbtn svg{width:20px;height:20px}
+/* Feld wächst aus dem Suchen-Knopf (oben rechts) heraus und schiebt die Teams nach unten */
+.fold{--t:.42s cubic-bezier(.3,.8,.3,1);display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t),visibility 0s .42s}
+.fold.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--t),visibility 0s}
+.fold>div{min-height:0}
+.fold form{transform:scale(.2,0);transform-origin:calc(100% - 40px) 0;opacity:0;transition:transform var(--t),opacity .3s}
+.fold.on form{transform:none;opacity:1}
+.filters{margin-top:8px;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .filters .q{grid-column:span 2}
 .filters label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
 .filters input,.filters select{height:44px;border-radius:14px;border:1px solid var(--line);background:var(--chip);padding:0 12px;font-size:16px;width:100%}
@@ -108,10 +120,11 @@ h1{font-size:clamp(34px,6vw,50px)}
 .st[aria-pressed=true]{background:#DCD7C9;color:#2C3930;border-color:#DCD7C9}
 .st i{width:9px;height:9px;border-radius:50%}
 #reset{margin-left:auto;background:none;border:0;color:var(--br);font-weight:600;cursor:pointer;height:40px;padding:0 6px}
-@media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:static}.filters .q{grid-column:1/-1}}
+@media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .q{grid-column:1/-1}}
 </style>
 <section class="wrap">
-  <form class="glass filters" id="f" onsubmit="return false">
+  <div class="sbar"><p class="count" id="count" role="status"></p><button type="button" id="sbtn" aria-expanded="false" aria-controls="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Suchen</span></button></div>
+  <div class="fold" id="fold"><div><form class="glass filters" id="f" onsubmit="return false">
     <label class="q">Suche<input id="q" type="search" placeholder="Name, Leitung, Stichwort …"></label>
     <label>Ort<select id="ort"><option value="">Alle Orte</option></select></label>
     <label>Zielgruppe<select id="ziel"><option value="">Alle Zielgruppen</option></select></label>
@@ -119,15 +132,33 @@ h1{font-size:clamp(34px,6vw,50px)}
     <label>Wochentag<select id="wd"><option value="">Alle Tage</option></select></label>
     <label>Rhythmus<select id="fr"><option value="">Jeder Rhythmus</option></select></label>
     <div class="row2" id="stat"></div>
-  </form>
+  </form></div></div>
 </section>
 
 <style>
-main{padding:22px 0 50px}
-.count{color:var(--on-bg);font-size:14px;margin:0 0 12px 4px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{padding:20px;display:grid;gap:14px;align-content:start;transition:transform .25s}
-.card:hover{transform:translateY(-3px) scale(1.01)}
+main.wrap{padding-top:12px;padding-bottom:50px}
+.count{color:var(--on-bg);font-size:14px;margin:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tile{display:grid;justify-items:center;align-content:center;gap:14px;padding:22px 10px 18px;cursor:pointer;text-align:center;transition:transform .25s}
+.tile:hover{transform:translateY(-3px)}
+.tile .em{width:min(96px,70%);aspect-ratio:1;border-radius:50%;object-fit:cover;overflow:hidden;box-shadow:0 0 0 2px var(--line)}
+.tile div.em{background:#3F4F44;display:grid;place-items:center}
+.em svg{width:52%;height:52%;fill:none;stroke:#f9f7f6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tile:nth-child(3n+2) div.em{background:#8D5637}.tile:nth-child(3n) div.em{background:#171717}
+.tile span{width:100%;min-height:2.3em;display:grid;place-items:center;font:700 var(--tf,18px)/1.15 "Playfair Display",Georgia,serif}
+:root:has(#dlg[open]){overflow:hidden}
+#dlg{width:min(480px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow-y:auto;overscroll-behavior:contain}
+#dlg:focus{outline:none}
+#dlg::backdrop{background:rgba(20,16,13,.7);opacity:0;transition:opacity .4s}
+#dlg.da::backdrop{opacity:1}
+.bye{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
+#x{flex:none;width:44px;height:44px;margin:10px 10px 0 0;border-radius:50%;border:1px solid var(--line);background:#3F4F44;color:#f9f7f6;cursor:pointer;display:grid;place-items:center}
+#x svg{width:18px;height:18px}
+.card{padding:22px 20px;display:grid;gap:16px;align-content:start}
+.card .top{padding-right:44px}
+.about p{margin:0 0 10px}.about ul{margin:0;padding-left:20px}.about{color:var(--muted);font-size:15px}
 .top{display:flex;gap:14px;align-items:center}
 .phs{flex:none;display:flex}
 .ph{flex:none;width:72px;height:72px;border-radius:50%;border:2px dashed var(--br);background:#3F4F44;display:grid;place-content:center;text-align:center;font-size:11px;color:var(--muted);line-height:1.2;position:relative}
@@ -135,14 +166,13 @@ main{padding:22px 0 50px}
 .n2 .ph{width:62px;height:62px}.n3 .ph{width:54px;height:54px}.n3 .ph+.ph{margin-left:-16px}
 .ph svg{width:24px;height:24px;display:block;margin:0 auto 2px;stroke:var(--br)}
 .n3 .ph svg{width:20px;height:20px}
-.card h3{font-size:22px}
+.card h2{font-size:22px;overflow-wrap:anywhere}
 .lead{font-size:14px;font-weight:500}.lead span{color:var(--muted);font-weight:400}
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;color:var(--br)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
-details[open] summary::after{transform:rotate(-135deg)}
-details p{margin:0 0 14px;font-size:15px;color:var(--muted)}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .42s cubic-bezier(.3,.8,.3,1)}
+details[open]:not(.zu) summary::after{transform:rotate(-135deg)}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;margin-top:8px}
 .badge i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .b-offen{background:#DCD7C9;color:#2C3930}
@@ -163,8 +193,12 @@ dd{margin:0;font-weight:500}
 .note{font-size:13px;color:var(--on-bg);text-align:center;margin-top:26px}
 </style>
 <main class="wrap">
-  <p class="count" id="count"></p>
   <div class="grid" id="list"></div>
+  <div class="neu"><p>Du möchtest eine eigene Kleingruppe starten? Stell eine Anfrage, wir melden uns persönlich bei dir.</p><a id="start" class="nbtn" href="https://chat.whatsapp.com/GrIOkZVBOzhK6xw5uqzL3U?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Neue Gruppe starten</a></div>
+  <dialog id="dlg" class="glass" tabindex="-1" aria-labelledby="dn">
+    <div class="bye"><button type="button" id="x" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div id="det"></div>
+  </dialog>
   <p class="note">Beispielgruppen – Namen, Leitungen und Daten bitte durch eure echten Gruppen ersetzen.</p>
 </main>
 
@@ -204,6 +238,18 @@ const G=[
 // Einladungslink der WhatsApp-Gruppe pro Gruppe im Feld lk eintragen (z. B. lk:"https://chat.whatsapp.com/…").
 // Ohne lk führt "Beitreten" zur KFL-KLEINGRUPPEN-Community (Link hier eintragen).
 const KG_COMMUNITY="";
+// Symbol auf der Kachel je Thema. Hat eine Gruppe ein eigenes Bild, im Feld img eintragen (z. B. img:"img/jabez.png").
+const SYM={
+"Männlichkeit & Verantwortung":'<path d="M12 3l7 2.5v5.5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V5.5z"/><path d="M9 11.8l2.2 2.2 4-4.2"/>',
+"Bibel & Austausch":'<path d="M4 4h11v8H8.5L5.5 14.5V12H4z"/><path d="M18 9h2v8h-1.5v2.5L15.5 17H10v-2"/>',
+"Spiele & Gemeinschaft":'<rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.4"/>',
+"Predigtnachbesprechung":'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/>',
+"Glaubensgrundlagen":'<path d="M3.5 20h4.5v-4.5h4.5V11H17V6.5h3.5"/>',
+"Bible Study":'<path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.5-.3 6.5.2 8.5 1.8 2-1.6 5-2.1 8.5-1.8V4.8C17 4.5 14 5 12 6.5zM12 6.5V20"/>',
+"Familie & Erziehung":'<path d="M3.5 11.5L12 4l8.5 7.5M5.5 10v10h13V10"/><path d="M12 17.5c-1.8-1.2-2.8-2.2-2.8-3.4a1.5 1.5 0 0 1 2.8-.7 1.5 1.5 0 0 1 2.8.7c0 1.2-1 2.2-2.8 3.4z"/>',
+"Gebet":'<path d="M12 21c-2.5 0-4-1.6-4-3.8 0-2.9 4-4.2 4-7.7 2.3 1.7 4 4.5 4 7.7 0 2.2-1.5 3.8-4 3.8zM12 3v2.5M5 6l1.7 1.7M19 6l-1.7 1.7"/>',
+"Sport & Hobby":'<path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8L8 13.5l-4.3-4 5.8-.7z"/>',
+"Ehe & Beziehung":'<circle cx="9" cy="13.5" r="5.5"/><circle cx="15" cy="13.5" r="5.5"/><path d="M9 8L7.5 5.5 9 4l1.5 1.5z"/>'};
 const names=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" & "+l[l.length-1];
 const ST=[["offen","Offen","#8fb39a"],["voll","Voll","#A27B5C"],["geschlossen","Geschlossen","#DCD7C9"]];
 const $=i=>document.getElementById(i);
@@ -216,34 +262,79 @@ const TAGE=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Son
 fill("wd",TAGE.filter(d=>G.some(g=>g.wd===d)));fill("fr",["wöchentlich","gerade Wochen","ungerade Wochen"].filter(f=>G.some(g=>g.fr===f)));
 const on=new Set();
 $("stat").innerHTML=ST.map(([k,l,c])=>`<button type="button" class="st" data-s="${k}" aria-pressed="false"><i style="background:${c}"></i>${l}</button>`).join("")+`<button type="button" id="reset">Filter zurücksetzen</button>`;
-const cnt=k=>G.filter(g=>g.s===k).length;
-$("stats").innerHTML=`<span><b>${G.length}</b> Gruppen</span><span><b>${cnt("offen")}</b> offen</span><span><b>${G.filter(g=>g.s==="offen").reduce((a,g)=>a+Math.max(0,g.m-g.p),0)}</b> freie Plätze</span>`;
 const icon=`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14.5 14.3c2.6-.3 5.2 1.1 6 4.7"/></svg>`;
 function card(g){
  const lab={offen:"Offen",voll:"Voll",geschlossen:"Geschlossen"}[g.s];
  const free=Math.max(0,g.m-g.p);
  const ph=g.l.map(x=>`<div class="ph" title="Foto ${esc(x)}">${icon}Foto</div>`).join("");
- return `<article class="glass card"><div class="top"><div class="phs n${g.l.length}">${ph}</div><div><h3>${esc(g.n)}</h3><span class="badge b-${g.s}"><i></i>${lab}</span></div></div>
+ return `<article class="card"><div class="top"><div class="phs n${g.l.length}">${ph}</div><div><h2 id="dn">${esc(g.n)}</h2><span class="badge b-${g.s}"><i></i>${lab}</span></div></div>
  <div class="lead"><span>${g.l.length>1?"Leitung":"Leiter·in"}:</span> ${esc(names(g.l))}</div>
- <details><summary>Über die Gruppe</summary><p>${esc(g.d)}</p></details>
+ <div class="about"><p>${esc(g.d)}</p></div>
  <dl><dt>Thema</dt><dd>${esc(g.t)}</dd><dt>Für</dt><dd>${esc(g.z)}</dd><dt>Treffpunkt</dt><dd>${esc(g.plz)} ${esc(ortName(g.plz))}</dd><dt>Wann</dt><dd>${esc(g.wd)}s · ${esc(g.zt)} Uhr<br><span class="fr">${esc(g.fr)}</span></dd></dl>
  <div class="cap"><span>${g.s==="geschlossen"?"Feste Gruppe – aktuell kein Einstieg":g.s==="voll"||!free?"Alle Plätze belegt":`${g.p} von ${g.m} Plätzen belegt · ${free} frei`}</span><div class="bar"><span style="width:${g.s==="geschlossen"?0:g.s==="voll"?100:Math.min(100,g.p/g.m*100)}%"></span></div></div>${g.s==="offen"&&free?((u=>/^https:\/\//.test(u)?`<a class="join" target="_blank" rel="noopener" href="${esc(u)}">Beitreten</a><p class="hint">Du stellst eine Beitrittsanfrage in WhatsApp. Die Leitung meldet sich persönlich bei dir.</p>`:`<span class="join off">Beitrittslink folgt</span>`)(g.lk||KG_COMMUNITY)):""}</article>`;
 }
+const tile=g=>`<button type="button" class="glass tile" data-i="${G.indexOf(g)}" aria-haspopup="dialog">${g.img?`<img class="em" src="${esc(g.img)}" alt="">`:`<div class="em"><svg viewBox="0 0 24 24" aria-hidden="true">${SYM[g.t]||SYM["Bibel & Austausch"]}</svg></div>`}<span><b>${esc(g.n)}</b></span></button>`;
+// gleiche Schriftgröße für alle Namen, so groß wie der längste es erlaubt
+function fit(){const l=$("list"),n=[...l.querySelectorAll(".tile span")];let s=18;l.style.setProperty("--tf",s+"px");while(s>12&&n.some(e=>e.scrollWidth>e.clientWidth)){s-=1;l.style.setProperty("--tf",s+"px")}}
+const fro=new ResizeObserver(()=>fit());fro.observe(document.body);
+document.fonts&&document.fonts.ready.then(fit);
 function render(){
  const q=$("q").value.trim().toLowerCase(),o=$("ort").value,z=$("ziel").value,t=$("thema").value,w=$("wd").value,f=$("fr").value;
  const r=G.filter(g=>(!o||g.plz===o)&&(!z||g.z===z)&&(!t||g.t===t)&&(!w||g.wd===w)&&(!f||g.fr===f)&&(!on.size||on.has(g.s))&&(!q||[g.n,g.t,g.z,g.d,g.l.join(" "),g.plz,ortName(g.plz),g.wd,g.zt,g.fr].join(" ").toLowerCase().includes(q)));
  const ord={offen:0,voll:1,geschlossen:2};r.sort((a,b)=>ord[a.s]-ord[b.s]);
- $("count").textContent=`${r.length} ${r.length===1?"Gruppe":"Gruppen"} gefunden`;
- $("list").innerHTML=r.length?r.map(card).join(""):`<div class="glass empty">Keine Gruppe passt zu deiner Auswahl. Probier andere Filter – oder sprich uns an, vielleicht startest du die nächste Gruppe.</div>`;
- try{localStorage.setItem("kfl-kg-f",JSON.stringify({q:$("q").value,o,z,t,w,f,s:[...on]}))}catch(e){}
+ const act=o||z||t||w||f||q||on.size;$("count").textContent=!act?"":`${r.length} ${r.length===1?"Gruppe":"Gruppen"} gefunden`;
+ $("list").innerHTML=r.length?r.map(tile).join(""):`<div class="glass empty">Keine Gruppe passt zu deiner Auswahl. Probier andere Filter – oder sprich uns an, vielleicht startest du die nächste Gruppe.</div>`;
+ fit();
 }
-try{const s=JSON.parse(localStorage.getItem("kfl-kg-f")||"null");if(s){$("q").value=s.q||"";$("ort").value=s.o||"";$("ziel").value=s.z||"";$("thema").value=s.t||"";$("wd").value=s.w||"";$("fr").value=s.f||"";(s.s||[]).forEach(k=>on.add(k))}}catch(e){}
 document.querySelectorAll(".st").forEach(b=>{b.setAttribute("aria-pressed",on.has(b.dataset.s));b.addEventListener("click",()=>{const k=b.dataset.s;on.has(k)?on.delete(k):on.add(k);b.setAttribute("aria-pressed",on.has(k));render()})});
 ["q","ort","ziel","thema","wd","fr"].forEach(i=>$(i).addEventListener("input",render));
-$("reset").addEventListener("click",()=>{$("f").reset();on.clear();document.querySelectorAll(".st").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
+$("reset").addEventListener("click",()=>{HTMLFormElement.prototype.reset.call($("f"));on.clear();document.querySelectorAll(".st").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
+$("sbtn").addEventListener("click",()=>{const o=$("fold").classList.toggle("on");$("sbtn").setAttribute("aria-expanded",o);$("sbtn").querySelector("span").textContent=o?"Schließen":"Suchen";if(o){if(matchMedia("(hover:hover)").matches)$("q").focus({preventScroll:true})}else $("reset").click()});
+// Dropdowns weich auf- und zuklappen
+document.querySelectorAll(".info details").forEach(d=>{
+ const sm=d.querySelector("summary"),c=sm.nextElementSibling;let an=null;
+ sm.addEventListener("click",ev=>{
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  ev.preventDefault();
+  const auf=!d.open||d.classList.contains("zu"),h0=d.offsetHeight,o0=d.open?getComputedStyle(c).opacity:0;
+  if(an)an.forEach(a=>a.cancel());
+  d.open=true;d.classList.toggle("zu",!auf);d.style.overflow="hidden";
+  const opt={duration:420,easing:"cubic-bezier(.3,.8,.3,1)",fill:"forwards"},h1=auf?d.offsetHeight:d.offsetHeight-c.offsetHeight;
+  an=[d.animate({height:[h0+"px",h1+"px"]},opt),c.animate({opacity:[o0,auf?1:0]},opt)];
+  const me=an;me[0].onfinish=()=>{if(an!==me)return;if(!auf)d.open=false;d.classList.remove("zu");d.style.overflow="";me.forEach(a=>a.cancel());an=null};
+ });
+});
+const dlg=$("dlg");
+// Infokarte wächst aus der angetippten Kachel und zieht sich beim Schließen dorthin zurück
+let kachel=null,dan=null;
+// Kachel hinter der Karte ein-/ausblenden: ms=0 sofort, sonst weich
+function blende(k,o,ms){if(!k)return;k.style.transition=ms?`opacity ${ms}ms ease-in-out`:"none";k.style.opacity=o;if(!ms){k.offsetWidth;k.style.transition=""}}
+function wachsen(auf,fertig){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches||!kachel)return fertig&&fertig();
+ const jetzt=getComputedStyle(dlg).transform,inh=[$("det"),$("x")],op=getComputedStyle($("det")).opacity;
+ if(dan)dan.forEach(a=>a.cancel());
+ const k=kachel.getBoundingClientRect(),d=dlg.getBoundingClientRect();
+ const klein=`matrix(${k.width/d.width},0,0,${k.height/d.height},${k.left+k.width/2-d.left-d.width/2},${k.top+k.height/2-d.top-d.height/2})`;
+ const opt={duration:auf?460:360,easing:"cubic-bezier(.3,.8,.3,1)",fill:"both"},ruhe="matrix(1,0,0,1,0,0)";
+ blende(kachel,0,auf?0:180);
+ const me=dan=[dlg.animate({transform:auf?[klein,ruhe]:[jetzt==="none"?ruhe:jetzt,klein]},opt),...inh.map(e=>e.animate({opacity:auf?[0,0,1]:[op,0],offset:auf?[0,.2,1]:[0,1]},{...opt,easing:"ease",duration:auf?460:220}))];
+ me[0].onfinish=()=>{if(dan!==me)return;fertig&&fertig();me.forEach(a=>a.cancel());dan=null;if(auf)blende(kachel,"",600)};
+}
+let zu=false;
+function schliessen(){if(zu||!dlg.open)return;zu=true;dlg.classList.remove("da");const k=kachel;wachsen(false,()=>{dlg.close();if(k)[...k.children].forEach(e=>e.animate({opacity:[0,1]},{duration:220,easing:"ease-out"}))})}
+dlg.addEventListener("close",()=>{zu=false;dlg.classList.remove("da");if(dan){dan.forEach(a=>a.cancel());dan=null}blende(kachel,"",0);kachel=null});
+$("list").addEventListener("click",ev=>{const t=ev.target.closest(".tile");if(!t)return;$("det").innerHTML=card(G[t.dataset.i]);dlg.showModal();dlg.focus({preventScroll:true});dlg.scrollTop=0;kachel=t;dlg.offsetWidth;dlg.classList.add("da");wachsen(true)});
+$("x").addEventListener("click",schliessen);
+dlg.addEventListener("click",ev=>{if(ev.target===dlg)schliessen()});
+dlg.addEventListener("cancel",ev=>{ev.preventDefault();schliessen()});
 const root=document.documentElement;
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",m=>{let t=null;try{t=localStorage.getItem("kfl-theme")}catch(e){}if(!t)root.dataset.theme=m.matches?"light":"dark"});
-$("theme").addEventListener("click",()=>{const n=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=n;try{localStorage.setItem("kfl-theme",n)}catch(e){}});
+$("theme").addEventListener("click",()=>{
+ const n=root.dataset.theme==="light"?"dark":"light",set=()=>{root.dataset.theme=n;try{localStorage.setItem("kfl-theme",n)}catch(_){}};
+ if(!document.startViewTransition||matchMedia("(prefers-reduced-motion:reduce)").matches)return set();
+ const k=$("theme").getBoundingClientRect(),x=k.left+k.width/2,y=k.top+k.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(set).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:"cubic-bezier(.4,0,.2,1)",fill:"both",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+});
 addEventListener("claude:export",e=>e.detail.setRows("#list",G.map(g=>({Gruppe:g.n,Status:g.s,Thema:g.t,Zielgruppe:g.z,PLZ:g.plz,Ort:ortName(g.plz),Wochentag:g.wd,Uhrzeit:g.zt,Rhythmus:g.fr,Leitung:names(g.l),Beschreibung:g.d}))));
 render();
 }
