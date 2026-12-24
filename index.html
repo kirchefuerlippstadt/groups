@@ -182,8 +182,6 @@ main.wrap{padding-top:12px;padding-bottom:50px}
 [hidden]{display:none!important}
 .stand{width:fit-content;max-width:100%;margin:0 auto 18px;padding:12px 20px;text-align:center;text-wrap:balance;font-size:15px;line-height:1.45;color:var(--muted)}
 .stand b{color:var(--ink);font-weight:600}
-.stand b::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;border:2px solid var(--br)}
-.stand.an b::before{background:var(--br)}
 @media(max-width:639px){.stand b{display:block}}
 .count{color:var(--on-bg);font-size:14px;margin:0}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -316,7 +314,6 @@ $("stat").innerHTML=ST.map(([k,l,c])=>`<button type="button" class="st" data-s="
 const dauer=g=>{const n=g.tr.filter(t=>t>=TRI.key).map(t=>({j:t.slice(0,4),n:t.slice(5)}));return[...new Set(n.map(t=>t.j))].map(j=>names(n.filter(t=>t.j===j).map(t=>t.n+"."))+" Trimester "+j).join(", ")};
 function status(){
  const t=`${TRI.nr}. Trimester`,frei=G.some(g=>g.s==="offen"&&g.p<g.m),vor=(TRI.start+11)%12,da=+HEUTE.slice(5,7)-1===vor;
- $("stand").classList.toggle("an",TRI.laeuft);
  $("stand").innerHTML=TRI.laeuft?`<b>Das ${t} läuft.</b> ${!G.length?"Die Gruppen dazu findest du hier in Kürze.":frei?"In offene Gruppen kannst du jederzeit einsteigen.":""}`
  :`<b>Gerade ist Pause.</b> ${G.length?`Das sind die Gruppen für das ${t}, Start im ${MON[TRI.start]}.${frei?" Du kannst dich jetzt schon anmelden.":""}`:`Das ${t} startet im ${MON[TRI.start]}. Die neuen Gruppen findest du hier ${da?"in Kürze":"ab "+MON[vor]}.`}`;
  if(!G.length){document.querySelector(".sbar").hidden=true;$("list").hidden=true}
