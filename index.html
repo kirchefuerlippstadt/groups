@@ -150,7 +150,7 @@ details[open] .bogen:nth-of-type(2){animation-delay:.4s}details[open] .bogen:nth
 .sbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 #sbtn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
 #sbtn svg{width:20px;height:20px}
-/* Feld wächst aus dem Suchen-Knopf (oben rechts) heraus und schiebt die Teams nach unten */
+/* Feld wächst aus dem Filtern-Knopf (oben rechts) heraus und schiebt die Teams nach unten */
 .fold{--t:.42s cubic-bezier(.3,.8,.3,1);display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t),visibility 0s .42s}
 .fold.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--t),visibility 0s}
 .fold>div{min-height:0}
@@ -169,7 +169,7 @@ details[open] .bogen:nth-of-type(2){animation-delay:.4s}details[open] .bogen:nth
 @media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .q{grid-column:1/-1}}
 </style>
 <section class="wrap">
-  <div class="sbar"><p class="count" id="count" role="status"></p><button type="button" id="sbtn" aria-expanded="false" aria-controls="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Suchen</span></button></div>
+  <div class="sbar"><p class="count" id="count" role="status"></p><button type="button" id="sbtn" aria-expanded="false" aria-controls="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V19l-3.6-2v-4.6z"/></svg><span>Filtern</span></button></div>
   <div class="fold" id="fold"><div><form class="glass filters" id="f" onsubmit="return false">
     <label class="q">Suche<input id="q" type="search" placeholder="Name, Leitung, Stichwort …"></label>
     <label>Ort<select id="ort"><option value="">Alle Orte</option></select></label>
@@ -347,7 +347,7 @@ function render(){
 document.querySelectorAll(".st").forEach(b=>{b.setAttribute("aria-pressed",on.has(b.dataset.s));b.addEventListener("click",()=>{const k=b.dataset.s;on.has(k)?on.delete(k):on.add(k);b.setAttribute("aria-pressed",on.has(k));render()})});
 ["q","ort","ziel","thema","wd","fr"].forEach(i=>$(i).addEventListener("input",render));
 $("reset").addEventListener("click",()=>{HTMLFormElement.prototype.reset.call($("f"));on.clear();document.querySelectorAll(".st").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
-$("sbtn").addEventListener("click",()=>{const o=$("fold").classList.toggle("on");$("sbtn").setAttribute("aria-expanded",o);$("sbtn").querySelector("span").textContent=o?"Schließen":"Suchen";if(o){if(matchMedia("(hover:hover)").matches)$("q").focus({preventScroll:true})}else $("reset").click()});
+$("sbtn").addEventListener("click",()=>{const o=$("fold").classList.toggle("on");$("sbtn").setAttribute("aria-expanded",o);$("sbtn").querySelector("span").textContent=o?"Schließen":"Filtern";if(o){if(matchMedia("(hover:hover)").matches)$("q").focus({preventScroll:true})}else $("reset").click()});
 // Dropdowns weich auf- und zuklappen
 document.querySelectorAll(".info details").forEach(d=>{
  const sm=d.querySelector("summary"),c=sm.nextElementSibling;let an=null;
