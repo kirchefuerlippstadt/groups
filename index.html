@@ -319,7 +319,7 @@ const dauer=g=>{const n=g.tr.filter(t=>t>=TRI.key).map(t=>({j:t.slice(0,4),n:t.s
 function status(){
  const t=`${TRI.nr}. Trimester`,frei=G.some(g=>g.s==="offen"&&g.p<g.m),da=+HEUTE.slice(5,7)===TRI.vor;
  $("stand").innerHTML=TRI.laeuft?`<b>Das ${t} läuft.</b> ${!G.length?"Die Gruppen dazu findest du hier in Kürze.":frei?"In offene Gruppen kannst du jederzeit einsteigen.":""}`
- :`<b>Gerade ist Pause.</b> ${G.length?`Das sind die Gruppen für das ${t}, Start ${TRI.start}.${frei?" Du kannst dich jetzt schon anmelden.":""}`:`Das ${t} startet ${TRI.start}. Die neuen Gruppen findest du hier ${da?"in Kürze":"ab "+MON[TRI.vor-1]}.`}`;
+ :`<b>Wir bereiten gerade die Gruppen für das ${t} vor.</b> Start ist ${TRI.start}.${G.length?(frei?" Du kannst dich jetzt schon anmelden.":""):` Die neuen Gruppen findest du hier ${da?"in Kürze":"ab "+MON[TRI.vor-1]}.`}`;
  if(!G.length){document.querySelector(".sbar").hidden=true;$("list").hidden=true}
 }
 function card(g){
