@@ -43,6 +43,12 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 .ht-finde-deine{--t:url(titel/finde-deine.png);width:6.095em;aspect-ratio:6.772/1.237}
 .ht-kleingruppe{--t:url(titel/kleingruppe.png);width:7.088em;aspect-ratio:7.875/1.237}
 </style>
+<style id="untertitelschrift">/* Untertitel in Glock Grotesk Medium (Wortbilder aus Canva), Farbe kommt aus der Seite */
+.tile b,#dn{font-family:Poppins,system-ui,sans-serif;font-weight:500;word-spacing:.14em}
+.us{--k:0.92em;display:inline-block;position:relative;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;width:calc(var(--w)*var(--k)/72);height:calc(1.56*var(--k));margin:calc(-.45*var(--k)) 0 calc(-.2*var(--k));vertical-align:calc(-.16*var(--k))}
+.us::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(928*var(--k)/72) no-repeat;mask:url(titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(928*var(--k)/72) no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+#dn .us{--k:.7em}
+</style>
 </head>
 <body>
 
@@ -273,6 +279,12 @@ dd{margin:0;font-weight:500}
   <a href="https://steps.kirchefuerlippstadt.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
 </footer>
 
+<script>/* Untertitel als Wortbilder in Glock Grotesk Medium (Canva). Fehlt ein Wort im Bild, bleibt der ganze Text in Poppins. */
+{const W={"Kreativwerkstatt":[0,0,802],"Familientisch":[0,116,662],"Kaffeeklatsch":[666,116,624],"Mädelsabend":[0,232,622],"Wurzelwerk":[626,232,605],"Frauenkreis":[0,348,578],"Gebetshaus":[582,348,544],"Spielkreis":[0,464,494],"Lauftreff":[498,464,417],"Predigt-":[919,464,397],"Gruppe":[0,580,353],"erlaubt":[357,580,350],"Fragen":[711,580,328],"STEPS":[1043,580,272],"Lippe":[0,696,263],"Jabez":[267,696,259],"Paar-":[530,696,250],"Bibel":[784,696,245],"Club":[1033,696,216],"Zeit":[0,812,199],"Talk":[203,812,190],"&":[397,812,67]},S=".tile b,#dn",ok=t=>t in W||!/[\p{L}\p{N}]/u.test(t),teile=s=>s.split(/(\s+)|(?<=[-\/])(?=\S)/).filter(Boolean);
+const eins=e=>{const n=[...e.childNodes].filter(k=>k.nodeType===3&&/\S/.test(k.data));if(!n.length||!n.every(k=>teile(k.data).every(ok)))return;
+n.filter(k=>teile(k.data).some(t=>t in W)).forEach(k=>{const f=document.createDocumentFragment();teile(k.data).forEach(t=>{const w=W[t];if(!w)return f.append(t);const s=document.createElement("wort-bild");s.className="us";s.textContent=t;s.style.cssText="--x:"+w[0]+";--y:"+w[1]+";--w:"+w[2];f.append(s)});k.replaceWith(f)})};
+window.untertitel=()=>document.querySelectorAll(S).forEach(eins);untertitel();
+new MutationObserver(untertitel).observe(document.body,{childList:true,subtree:true,characterData:true})}</script>
 <script>
 {
 const ORTE={"59555":"Lippstadt-Mitte","59556":"Lippstadt-Süd / Bad Waldliesborn","59557":"Lippstadt-Nord","59558":"Lippstadt-Ost","59597":"Erwitte","59590":"Geseke","59602":"Rüthen"};
@@ -353,7 +365,7 @@ function card(g){
 }
 const tile=g=>`<button type="button" class="glass tile" data-i="${G.indexOf(g)}" aria-haspopup="dialog">${bilder(g)}<span><b>${esc(g.n)}</b></span></button>`;
 // gleiche Schriftgröße für alle Namen, so groß wie der längste es erlaubt
-function fit(){const l=$("list"),n=[...l.querySelectorAll(".tile span")];let s=18;l.style.setProperty("--tf",s+"px");while(s>12&&n.some(e=>e.scrollWidth>e.clientWidth)){s-=1;l.style.setProperty("--tf",s+"px")}}
+function fit(){untertitel();const l=$("list"),n=[...l.querySelectorAll(".tile span")];let s=18;l.style.setProperty("--tf",s+"px");while(s>12&&n.some(e=>e.scrollWidth>e.clientWidth)){s-=1;l.style.setProperty("--tf",s+"px")}}
 const fro=new ResizeObserver(()=>fit());fro.observe(document.body);
 document.fonts&&document.fonts.ready.then(fit);
 function render(){
