@@ -77,7 +77,7 @@ h1{font-size:clamp(34px,6vw,50px)}
   <div class="glass head">
     <div class="kicker"><span class="klogo" role="img" aria-label="KFL-Logo"></span>Kirche für Lippstadt</div>
     <h1><span class="ht ht-finde-deine">Finde deine</span><span class="hs"> </span><span class="ht ht-kleingruppe">Kleingruppe</span></h1>
-    <p>Tippe auf eine Gruppe, um mehr zu erfahren.</p>
+    <p id="tipp">Tippe auf eine Gruppe, um mehr zu erfahren.</p>
     <div class="info">
       <details><summary>So funktionieren die Trimester</summary><div class="tri">
     <svg class="ring" viewBox="0 0 260 260" role="img" aria-label="Jahreskreis mit drei Trimestern: Februar bis April, Juni bis August, Ende September bis Mitte Dezember">
@@ -280,7 +280,6 @@ dd{margin:0;font-weight:500}
 .join.off{background:var(--chip);color:var(--muted);border:1px dashed var(--line)}
 .hint{font-size:13px;color:var(--muted);text-align:center;margin:-6px 0 0}
 .empty{padding:40px 20px;text-align:center;color:var(--muted)}
-.note{font-size:13px;color:var(--on-bg);text-align:center;margin-top:26px}
 .recht{display:flex;justify-content:center;gap:8px;margin:14px auto 20px;font-size:13px}
 .recht a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--on-bg);text-underline-offset:3px}
 .recht a:focus-visible{outline-color:currentColor}
@@ -294,7 +293,6 @@ dd{margin:0;font-weight:500}
     <div id="det"></div>
   </dialog>
   <dialog id="lb" tabindex="-1" aria-label="Foto groß"><div class="alle"></div></dialog>
-  <p class="note">Beispielgruppen – Namen, Leitungen und Daten bitte durch eure echten Gruppen ersetzen.</p>
 </main>
 <footer class="wrap recht">
   <a href="https://kirchefuerlippstadt.de/impressum/" target="_blank" rel="noopener">Impressum</a>
@@ -312,35 +310,9 @@ new MutationObserver(untertitel).observe(document.body,{childList:true,subtree:t
 const ORTE={"59555":"Lippstadt-Mitte","59556":"Lippstadt-Süd / Bad Waldliesborn","59557":"Lippstadt-Nord","59558":"Lippstadt-Ost","59597":"Erwitte","59590":"Geseke","59602":"Rüthen"};
 // tr = Trimester, in denen die Gruppe läuft, als "Jahr-Nummer". Läuft sie länger, einfach mehrere eintragen: tr:["2027-1","2027-2"].
 // Die Seite zeigt automatisch nur die Gruppen des laufenden Trimesters, in der Pause die des nächsten.
+// Vorlage für eine Gruppe (s = offen, voll oder geschlossen; p = belegte, m = mögliche Plätze; l = Leitung; f = Fotos; lk = WhatsApp-Link):
+// {n:"Name",tr:["2027-1"],s:"offen",t:"Thema",z:"Zielgruppe",plz:"59555",wd:"Dienstag",zt:"19:30",fr:"wöchentlich",l:["Vorname"],f:["img/vorname.jpg"],p:0,m:8,lk:"https://chat.whatsapp.com/…",d:"Beschreibung"},
 const ALLE=[
- {n:"Jabez Club",tr:["2027-1","2027-2"],s:"voll",t:"Männlichkeit & Verantwortung",z:"Männer",plz:"59555",wd:"Freitag",zt:"20:00",fr:"gerade Wochen",l:["Thomas","Co-Leiter"],p:10,m:10,
-  d:"Stammtisch mit Dresscode und Liturgie. Wir reden über Verantwortung, Einfluss und darüber, wie Männer im Glauben wachsen. Mit gutem Getränk und offenen Gesprächen."},
- {n:"Frauenkreis",tr:["2027-1","2027-2"],s:"offen",t:"Bibel & Austausch",z:"Frauen",plz:"59557",wd:"Dienstag",zt:"19:30",fr:"wöchentlich",l:["Leiterin 1","Leiterin 2"],p:7,m:8,
-  d:"Wir lesen gemeinsam einen Bibeltext, teilen, was uns bewegt, und beten füreinander. Ein Ort zum Durchatmen mitten in der Woche."},
- {n:"Spielkreis",tr:["2027-1"],s:"offen",t:"Spiele & Gemeinschaft",z:"Alle",plz:"59556",wd:"Samstag",zt:"18:00",fr:"ungerade Wochen",l:["Leiter 1","Leiter 2","Leiter 3"],p:6,m:8,
-  d:"Brettspiele, Snacks und viel Lachen. Zwischendurch ein kurzer geistlicher Impuls. Perfekt, um Leute aus der KFL entspannt kennenzulernen."},
- {n:"Predigt-Talk",tr:["2027-1"],s:"offen",t:"Predigtnachbesprechung",z:"Alle",plz:"59555",wd:"Montag",zt:"19:30",fr:"wöchentlich",l:["Leiter 1","Leiter 2"],p:3,m:8,
-  d:"Wir nehmen die Predigt vom Sonntag noch einmal auf: Was ist hängen geblieben, was war schwierig, und was heißt das für unseren Alltag?"},
- {n:"STEPS Gruppe",tr:["2027-1"],s:"offen",t:"Glaubensgrundlagen",z:"Neu in der KFL",plz:"59555",wd:"Mittwoch",zt:"19:00",fr:"wöchentlich",l:["Leiter 1"],p:2,m:8,
-  d:"Für alle, die neu dabei sind. Wir gehen die STEPS gemeinsam durch und lernen die KFL und den Glauben Schritt für Schritt kennen."},
- {n:"Wurzelwerk",tr:["2027-1"],s:"geschlossen",t:"Bible Study",z:"Junge Erwachsene",plz:"59558",wd:"Donnerstag",zt:"19:30",fr:"gerade Wochen",l:["Leiter 1","Leiter 2"],p:8,m:8,
-  d:"Wir arbeiten uns Vers für Vers durch ein Buch der Bibel. Die Gruppe ist für dieses Trimester fest zusammen, im nächsten geht's neu los."},
- {n:"Familientisch",tr:["2027-1"],s:"offen",t:"Familie & Erziehung",z:"Junge Familien",plz:"59597",wd:"Sonntag",zt:"16:00",fr:"ungerade Wochen",l:["Ehepaar A","Ehepaar B"],p:5,m:8,
-  d:"Kaffee, Kuchen und Kinder, die gemeinsam spielen. Die Eltern tauschen sich über Glauben im Familienalltag aus."},
- {n:"Kaffeeklatsch & Bibel",tr:["2027-1"],s:"offen",t:"Bibel & Austausch",z:"Senioren",plz:"59556",wd:"Mittwoch",zt:"15:00",fr:"wöchentlich",l:["Leiterin 1"],p:4,m:8,
-  d:"Gemütliche Runde am Nachmittag mit Kaffee, einem Bibeltext und viel Zeit für Gespräche."},
- {n:"Gebetshaus",tr:["2027-1","2027-2"],s:"offen",t:"Gebet",z:"Alle",plz:"59557",wd:"Dienstag",zt:"06:30",fr:"wöchentlich",l:["Leiter 1","Leiter 2"],p:3,m:8,
-  d:"Früh am Morgen beten wir für Lippstadt, die KFL und füreinander. Danach gibt es Kaffee, rechtzeitig vor der Arbeit."},
- {n:"Lauftreff Lippe",tr:["2027-1"],s:"offen",t:"Sport & Hobby",z:"Alle",plz:"59558",wd:"Samstag",zt:"09:00",fr:"gerade Wochen",l:["Leiter 1","Leiter 2","Leiter 3"],p:5,m:8,
-  d:"Gemeinsam laufen an der Lippe, in zwei Tempo-Gruppen. Anschließend gibt es Frühstück und eine kurze Andacht."},
- {n:"Mädelsabend",tr:["2027-1"],s:"voll",t:"Bibel & Austausch",z:"Mädchen & junge Frauen",plz:"59555",wd:"Freitag",zt:"18:00",fr:"ungerade Wochen",l:["Leiterin 1","Leiterin 2"],p:8,m:8,
-  d:"Abend für Mädchen und junge Frauen mit Essen, Gesprächen und Fragen rund um Glaube, Identität und Freundschaft."},
- {n:"Paar-Zeit",tr:["2027-1"],s:"geschlossen",t:"Ehe & Beziehung",z:"Ehepaare",plz:"59590",wd:"Donnerstag",zt:"20:00",fr:"gerade Wochen",l:["Ehepaar A"],p:8,m:8,
-  d:"Paare arbeiten gemeinsam an ihrer Ehe, mit einem Kurs, ehrlichem Austausch und Gebet. Feste Gruppe für das laufende Trimester."},
- {n:"Fragen erlaubt",tr:["2027-1"],s:"offen",t:"Glaubensgrundlagen",z:"Suchende & Skeptiker",plz:"59555",wd:"Montag",zt:"20:00",fr:"wöchentlich",l:["Leiter 1","Leiter 2"],p:2,m:8,
-  d:"Gibt es Gott? Warum lässt er Leid zu? Hier darfst du alles fragen und zweifeln, ohne frommen Druck."},
- {n:"Kreativwerkstatt",tr:["2027-1"],s:"offen",t:"Sport & Hobby",z:"Alle",plz:"59602",wd:"Donnerstag",zt:"18:30",fr:"ungerade Wochen",l:["Leiterin 1"],p:4,m:8,
-  d:"Malen, Basteln, Handlettering: Wir sind kreativ und kommen dabei über Gott und die Welt ins Gespräch."}
 ];
 // Zeiträume der Trimester, gleich in jedem Jahr: [Beginn, Ende] als Monat-Tag, Beginn als Text, Pausenmonat davor (1 bis 12)
 const ZEIT=[["02-01","04-30","im Februar",1],["06-01","08-31","im Juni",5],["09-27","12-15","Ende September",9]];
@@ -374,7 +346,7 @@ function status(){
  const t=`${TRI.nr}. Trimester`,frei=G.some(g=>g.s==="offen"&&g.p<g.m),da=+HEUTE.slice(5,7)===TRI.vor;
  $("stand").innerHTML=TRI.laeuft?`<b>Das ${t} läuft.</b> ${!G.length?"Die Gruppen dazu findest du hier in Kürze.":frei?"In offene Gruppen kannst du jederzeit einsteigen.":""}`
  :`<b>Wir bereiten gerade die Gruppen für das ${t} vor.</b> Start ist ${TRI.start}.${G.length?(frei?" Du kannst dich jetzt schon anmelden.":""):` Die neuen Gruppen findest du hier ${da?"in Kürze":"ab "+MON[TRI.vor-1]}.`}`;
- if(!G.length){document.querySelector(".sbar").hidden=true;$("list").hidden=true}
+ if(!G.length){document.querySelector(".sbar").hidden=true;$("list").hidden=true;$("tipp").hidden=true}
 }
 function card(g){
  const lab={offen:"Offen",voll:"Voll",geschlossen:"Geschlossen"}[g.s];
