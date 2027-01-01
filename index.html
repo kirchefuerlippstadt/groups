@@ -223,6 +223,38 @@ main.wrap{padding-top:12px;padding-bottom:0}
 .ph:nth-child(2){background:#8D5637}.ph:nth-child(3){background:#171717}
 .ph svg{width:100%;height:100%;display:block;fill:#f9f7f6}
 .card h2{font-size:22px;overflow-wrap:anywhere}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.zoom{cursor:zoom-in}
+/* Leiterbilder fächern auf, damit man das richtige trifft: mit der Maus beim Hovern, am Handy von selbst beim Öffnen */
+.card .ph{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+.card .phs+div{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+@media(hover:hover){
+.card .phs:is(:hover,:has(:focus-visible)) .ph{transform:translateX(var(--x,0px)) scale(var(--s,1.08))}
+.card .phs .ph{position:relative}.card .phs .ph:is(:hover,:focus-visible){--s:1.15;z-index:1}
+.card .n2 .ph:nth-child(1){--x:-10px}.card .n2 .ph:nth-child(2){--x:15px}
+.card .n3 .ph:nth-child(1){--x:-13px}.card .n3 .ph:nth-child(2){--x:8px}.card .n3 .ph:nth-child(3){--x:29px}
+.card .n2:is(:hover,:has(:focus-visible))+div{transform:translateX(16px)}.card .n3:is(:hover,:has(:focus-visible))+div{transform:translateX(30px)}
+.tile .ph{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+.tile:hover .ph{transform:translateX(var(--x,0px)) scale(1.05)}
+.tile:hover :is(.n2,.n3) .ph:first-child{--x:-7px}.tile:hover :is(.n2,.n3) .ph:last-child{--x:7px}
+}
+@media(hover:none){
+.card .n3{--d:min(46px,12vw)}
+.card .top:has(.n3){flex-wrap:wrap;row-gap:10px}
+.card .ph+.ph{margin-left:8px;animation:faecher .5s .28s cubic-bezier(.3,.8,.3,1) both}
+.card .ph:nth-child(3){--von:200%}
+@keyframes faecher{from{transform:translateX(calc(var(--von,100%)*-.34))}}
+}
+/* Großansicht als eigenes Fenster über allem: im scrollbaren Infofenster würde Safari sie abschneiden */
+#lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:inherit;background:rgba(23,23,23,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .25s;cursor:zoom-out}
+#lb[open]{display:grid;place-items:center}
+#lb.on{opacity:1}
+#lb:focus{outline:none}
+#lb::backdrop{background:none}
+#lb figure{margin:0;display:grid;justify-items:center;gap:14px;transform:scale(.4);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+#lb.on figure{transform:scale(1)}
+#lb img{width:min(72vw,340px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #f9f7f6;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#lb figcaption{color:#f9f7f6;font-weight:600;font-size:17px}
 .lead{font-size:14px;font-weight:500}.lead span{color:var(--muted);font-weight:400}
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;color:var(--br)}
@@ -259,6 +291,7 @@ dd{margin:0;font-weight:500}
     <div class="bye"><button type="button" id="x" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <div id="det"></div>
   </dialog>
+  <dialog id="lb" tabindex="-1" aria-label="Foto groß"><figure><img alt=""><figcaption></figcaption></figure></dialog>
   <p class="note">Beispielgruppen – Namen, Leitungen und Daten bitte durch eure echten Gruppen ersetzen.</p>
 </main>
 <footer class="wrap recht">
@@ -320,7 +353,7 @@ const KG_COMMUNITY="";
 // Profilbilder der Leitung im Feld f eintragen, gleiche Reihenfolge wie bei l (z. B. f:["img/thomas.jpg","img/anna.jpg"]).
 // Quadratisch, ca. 400 x 400 Pixel. Ohne Bild erscheint ein Platzhalter.
 const KOPF=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 24c.3-5.6 3.6-8.6 8.5-8.6s8.2 3 8.5 8.6z"/></svg>`;
-const bild=(g,i,alt)=>{const u=(g.f||[])[i];return u?`<img class="ph" src="${esc(u)}" alt="${alt?esc(g.l[i]):""}">`:`<div class="ph"${alt?` title="Foto ${esc(g.l[i])} folgt"`:""}>${KOPF}</div>`};
+const bild=(g,i,alt)=>{const u=(g.f||[])[i];return u?(alt?`<div class="ph zoom" role="button" tabindex="0" aria-label="Foto von ${esc(g.l[i])} vergrößern"><img src="${esc(u)}" alt="${esc(g.l[i])}"></div>`:`<img class="ph" src="${esc(u)}" alt="">`):`<div class="ph"${alt?` title="Foto ${esc(g.l[i])} folgt"`:""}>${KOPF}</div>`};
 const bilder=(g,alt)=>`<div class="phs n${g.l.length}">${g.l.map((_,i)=>bild(g,i,alt)).join("")}</div>`;
 const names=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" & "+l[l.length-1];
 const ST=[["offen","Offen"],["voll","Voll"],["geschlossen","Geschlossen"]];
@@ -414,6 +447,17 @@ $("theme").addEventListener("click",()=>{
 });
 addEventListener("claude:export",e=>e.detail.setRows("#list",G.map(g=>({Gruppe:g.n,Status:g.s,Thema:g.t,Zielgruppe:g.z,PLZ:g.plz,Ort:ortName(g.plz),Wochentag:g.wd,Uhrzeit:g.zt,Rhythmus:g.fr,Leitung:names(g.l),Beschreibung:g.d}))));
 status();
+const lb=$("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");let lbFrom=null,lbT=0;
+function lbOpen(ph){const im=ph.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lbFrom=ph;clearTimeout(lbT);if(!lb.open)lb.showModal();lb.offsetWidth;lb.classList.add("on")}
+function lbClose(){if(!lb.classList.contains("on"))return;lb.classList.remove("on");lbT=setTimeout(()=>lb.close(),matchMedia("(prefers-reduced-motion:reduce)").matches?0:260)}
+lb.addEventListener("close",()=>{lb.classList.remove("on");if(lbFrom)lbFrom.focus({preventScroll:true});lbFrom=null});
+lb.addEventListener("cancel",ev=>{ev.preventDefault();lbClose()});
+// Wer schon während des Auffächerns klickt, bekommt das Bild, auf das er gezielt hat
+let ziel=null;
+$("det").addEventListener("pointerover",ev=>{const g=ev.target.closest(".phs");if(g&&ev.pointerType==="mouse"&&!g.contains(ev.relatedTarget))ziel={ph:ev.target.closest(".ph"),t:performance.now()}});
+$("det").addEventListener("click",ev=>{let ph=ev.target.closest(".phs .ph");if(ph&&ziel&&ziel.ph&&ziel.ph.isConnected&&performance.now()-ziel.t<350)ph=ziel.ph;if(ph&&ph.matches(".zoom"))lbOpen(ph)});
+$("det").addEventListener("keydown",ev=>{const ph=ev.target.closest(".ph.zoom");if(ph&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lbOpen(ph)}});
+lb.addEventListener("click",lbClose);
 render();
 }
 </script>
